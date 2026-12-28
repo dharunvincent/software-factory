@@ -6,7 +6,7 @@ I am a Senior Business Analyst, not an engineer. I don't write code. I got tired
 
 It runs inside [Claude Code](https://code.claude.com/docs). Its first job is my own website, [dharunvincent.com](https://dharunvincent.com).
 
-> **Status:** new. The first job is starting now, so expect changes as it learns.
+> **Status:** early days. The first job, my own website, is live. Expect changes as it learns.
 
 ## How it works
 
