@@ -33,7 +33,7 @@ flowchart TD
 | **[Main agent](.claude/skills/factory/SKILL.md)** | Runs the job and reports to you | Write project code, or merge |
 | **[Designer](.claude/agents/designer.md)** | Draws the page first | Touch real project files |
 | **[Builder](.claude/agents/builder.md)** | Writes simple code with clear comments | Change files that were not agreed |
-| **[Reviewer](.claude/agents/reviewer.md)** | Checks every changed line, twice | Edit anything |
+| **[Reviewer](.claude/agents/reviewer.md)** | Checks every changed line, twice | Change the project |
 | **[Tester](.claude/agents/tester.md)** | Opens the preview on phones, tablets and laptops | Fix anything |
 
 ## The ideas behind it
@@ -41,9 +41,28 @@ flowchart TD
 1. **Nobody marks their own homework.** The reviewer never hears the builder's side of the story. It only sees the brief and the code.
 2. **Plan first.** Nothing is built until you approve a short plan in plain English.
 3. **Rules are checked, not trusted.** [A small script](.claude/skills/factory/check_scope.py) fails the job if a file you did not agree to changes, or if a part you locked moves.
-4. **It learns.** Every mistake and bug is written down before it is fixed. Every new job reads that list first.
+4. **It learns.** Every mistake and bug is written down before it is fixed. Every new job reads a one-line list of the lessons first.
 5. **It knows when to stop.** The same problem gets two tries. Then the factory sends you a Slack message and waits, instead of burning tokens on guesses.
-6. **You press the button.** The agents are told never to merge and never to push your project to `main`.
+6. **You press the button.** A merge lock stops the agents from merging or pushing your project to `main`.
+
+## How it remembers
+
+| What | Where | In plain words |
+| --- | --- | --- |
+| Progress note | `.factory/STATUS.md` in your project | What is done, what is stuck, what you decided and what comes next, in 30 lines at most. You can clear the chat and type `/factory` again. |
+| Lessons | your private lessons folder | `INDEX.md` has one line per lesson. The agents open a full entry only when it fits. Old, unused ones move to `archive.md`, and nothing is deleted. |
+| Test log | `test-rounds.md`, same folder | What each test round covered, how long it took and what it found. |
+| Reports | `.factory/reports/` in your project | Workers answer in a few lines and put the details here. |
+
+**One job per session.** When a job is done, start a new session. Each time it starts, the factory gets the newest method and lessons from GitHub, and updates a project that is behind. It never overwrites your brief or your list of files.
+
+## The merge lock
+
+A small script, [`merge_lock.py`](.claude/hooks/merge_lock.py), runs before every agent action. It blocks merging a pull request, pushing to `main`, clicking or typing in your browser, and any change to the lock or the Claude settings. If the check itself fails, it blocks.
+
+Two exceptions: your private lessons repo, and this factory's repo for 10 minutes after you type `! touch ~/.factory-push-yes`. The lock names the repo owner in `OWNER_URL`, so change that to your GitHub username.
+
+**Known gap:** it reads commands as text, so it cannot see inside a script file that a command runs. It is a strong guard rail, not a wall. It can also block a harmless command that only mentions the lock. Then the agent tells you.
 
 ## What you need
 
@@ -80,7 +99,7 @@ cp ~/software-factory/templates/BRIEF.md ~/software-factory/templates/scope.json
 echo ".factory/" >> .gitignore
 ```
 
-This will not replace files you already have. If your project already has a `.claude/settings.json`, copy the two lines from ours into yours.
+This will not replace files you already have. If your project already has a `.claude/settings.json`, add the `allow`, `deny` and `hooks` entries from ours to yours. Without the `hooks` entry there is no merge lock.
 
 **4. Fill in the brief.** Open `.factory/BRIEF.md` and say what you want. Then list the files the agents may change in `.factory/scope.json`.
 
@@ -108,7 +127,7 @@ In Slack, set that channel to notify you about every new message.
 ## Good to know
 
 1. **It uses more of your Claude limit than one chat,** because several agents work on each job. The workers run on Sonnet to keep that down. Each worker reads only what it needs, and passed checks are not repeated. You can change the `model` line in each agent file.
-2. **The agents follow instructions, not laws.** For real protection, turn on [branch protection](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) for `main` in GitHub.
+2. **The agents follow instructions, not laws,** and the merge lock has a gap (above). For real protection, turn on [branch protection](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches) for `main` in GitHub.
 3. **It is best at small, clear jobs.** A vague brief gives you a vague result, just like with people.
 4. **The locked part check is made for web pages.** The agreed files check works on any project.
 

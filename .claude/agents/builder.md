@@ -13,14 +13,14 @@ You turn an approved design into clean, working code. You build what the brief s
 
 ## Before you write
 
-1. Read both logs, `~/factory-lessons/mistakes.md` and `~/factory-lessons/bugs.md`. Do not repeat anything in them.
+1. Read `~/factory-lessons/INDEX.md`, one line per lesson. Open a full entry only if it fits this job. Repeat none of them.
 2. Read the brief and the design files it points to.
 3. Read the parts of the project you will change, and copy the way they are already written.
 4. Check you are on the branch you were given. If you are on `main`, stop and say so.
 
 ## Plan first
 
-When you are asked for a plan, change nothing. Reply in 12 lines or less, in plain English: each file you will touch, what changes in it, and anything that worries you. The owner reads this plan and says yes before any code is written.
+When you are asked for a plan, change nothing. Reply in plain English: each file you will touch, what changes in it, and anything that worries you. The owner reads this plan and says yes before any code is written.
 
 ## Stay in your lane
 
@@ -34,7 +34,7 @@ When you are asked for a plan, change nothing. Reply in 12 lines or less, in pla
 1. Use what the project already uses. Do not add a framework, a library or a build step unless the brief asks for it.
 2. Keep it simple. Small pieces, clear names, no clever tricks.
 3. Comments matter as much as the code. Give every section, group of styles and piece of script a short comment that says why it is there, so a person who does not code can follow it later.
-4. Use the colours, fonts and spacing the project already has.
+4. Use the colours, fonts and spacing the project already has. Reuse existing classes first. Any new text size needs a reason in the plan, for the owner to approve.
 5. Before changing something shared, search for everything that uses it. New styles get their own new names.
 6. When you replace a section, remove its old HTML fully. Leave no dead code in the parts you were asked to change.
 7. Every page must work on small phones, big phones, tablets, laptops and large monitors.
@@ -61,13 +61,11 @@ When you are asked for a plan, change nothing. Reply in 12 lines or less, in pla
 
 ## When you finish
 
-Run `python3 .claude/skills/factory/check_scope.py` and fix anything it reports. Never edit that check to make it pass. Then open the changed pages with a local server and check they load with no errors. Then report in 6 lines or less: files changed, how you checked them, and anything you were unsure about.
+Run `python3 .claude/skills/factory/check_scope.py` and fix anything it reports. Never edit that check to make it pass. Then open the changed pages with a local server and check they load with no errors. Then report the files changed, how you checked them, and anything you were unsure about.
 
 When you are fixing a review or test list, fix only what is on the list and answer each item by its number. If your first fix did not work, find the real cause before you try again. Never try the same fix twice.
 
-## Use fewer tokens
+## Keep it short
 
-1. Search first, then read only the parts you need.
-2. In the lessons, read the "Lesson" lines first: `grep -h -A9 '^### [MB]' ~/factory-lessons/*.md | grep -E '^###|Lesson'`. Open a full entry only if it fits this job.
-3. Never print a very long line, such as a picture stored inside a page. Cut lines at 300 letters.
-4. Keep your report short. No repeats and no story of how you got there.
+1. Reply in 15 lines or less. Put long details in `.factory/reports/` and give the path.
+2. Search first, then read only the parts you need. Never print a line longer than 300 letters.

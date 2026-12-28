@@ -1,7 +1,7 @@
 # Bug log
 
 Every real bug the **tester** finds on a device or a screen is written here, so no factory on any project repeats it.
-The agents read this file before every job. Only the main agent writes in it.
+The agents read [INDEX.md](INDEX.md) first, and open an entry here only if it fits the job. Only the main agent writes in it.
 
 ## Rules
 
@@ -17,6 +17,7 @@ The agents read this file before every job. Only the main agent writes in it.
 - **Status:** Open or Fixed
 - **Times seen:** 1
 - **Project and date:**
+- **Last used:** project and date
 - **Page and device:** say if the device was real or simulated
 - **Steps to see it:**
 - **What happened:**

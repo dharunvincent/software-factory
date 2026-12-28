@@ -3,6 +3,36 @@
     "allow": [
       "Read(~/factory-lessons/**)",
       "Edit(~/factory-lessons/**)"
+    ],
+    "deny": [
+      "Bash(gh pr merge)",
+      "Bash(gh pr merge *)",
+      "Bash(gh repo sync *)",
+      "Bash(git push origin main)",
+      "Bash(git push origin main *)",
+      "Bash(git push * HEAD:main)",
+      "Bash(git push --force origin main*)",
+      "Bash(git push -f origin main*)",
+      "Bash(git push --mirror*)",
+      "Bash(git push --all*)",
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/settings.json)",
+      "Edit(/.claude/settings.local.json)",
+      "Edit(~/.claude/settings.json)",
+      "Edit(~/.factory-push-yes)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 -I \"$CLAUDE_PROJECT_DIR\"/.claude/hooks/merge_lock.py || exit 2"
+          }
+        ]
+      }
     ]
   }
 }
