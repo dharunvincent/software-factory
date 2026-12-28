@@ -1,0 +1,5 @@
+.DS_Store
+__pycache__/
+
+# Working files of each job: brief, screenshots, saved changes
+.factory/

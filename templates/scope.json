@@ -1,0 +1,14 @@
+{
+  "allowed_files": ["index.html"],
+  "locked_parts": [
+    {
+      "name": "Header",
+      "file": "index.html",
+      "start": "<header",
+      "end": "</header>",
+      "allowed_changes": [["Old words", "New words"]]
+    }
+  ],
+  "keep_blocks": [],
+  "protected_styles": []
+}
